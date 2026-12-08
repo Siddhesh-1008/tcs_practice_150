@@ -1,0 +1,31 @@
+
+class Solution:
+    def isArmstrong(self, n):
+
+        # Convert the number into a string
+        s = str(n)
+
+        # Count the total number of digits
+        power = len(s)
+
+        # Create a variable to store the sum
+        total = 0
+
+        # Check each digit in the number
+        for ch in s:
+
+            # Convert the character into an integer
+            digit = int(ch)
+
+            # Raise the digit to the power of total digits
+            total += digit ** power
+
+        # Compare the sum with the original number
+        if total == n:
+
+            # Return True if both are equal
+            return True
+        else:
+
+            # Return False if both are different
+            return False
