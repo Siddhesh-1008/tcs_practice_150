@@ -1,0 +1,17 @@
+class Solution:
+    def isDivisibleBy9(self, s: str) -> bool:
+
+        total = 0  # Store the sum of all digits
+
+        # Visit each digit of the large number
+        for i in s:
+
+            dig = int(i)       # Convert character into integer
+            total += dig       # Add digit to total sum
+
+        # Check whether digit sum is divisible by 9
+        if total % 9 == 0:
+            return True       # Number is divisible by 9
+
+        else:
+            return False      # Number is not divisible by 9
