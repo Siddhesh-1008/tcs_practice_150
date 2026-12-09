@@ -1,0 +1,16 @@
+class Solution:
+    def LCM(self, n1, n2):
+
+        a = n1             # Store original first number
+        b = n2             # Store original second number
+
+        # Find GCD using Euclidean Algorithm
+        while n2 != 0:
+            n1, n2 = n2, n1 % n2
+
+        gcd = n1           # Store the GCD
+
+        # Calculate LCM using the formula
+        lcm = (a * b) // gcd
+
+        return lcm         # Return the LCM
