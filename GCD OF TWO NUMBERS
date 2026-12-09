@@ -1,0 +1,13 @@
+class Solution:
+    def GCD(self, n1, n2):
+
+        # Continue until n2 becomes zero
+        while n2 != 0:
+
+            # Update both numbers simultaneously
+            # n1 gets n2
+            # n2 gets the remainder of n1 divided by n2
+            n1, n2 = n2, n1 % n2
+
+        # When n2 becomes zero, n1 is the GCD
+        return n1
