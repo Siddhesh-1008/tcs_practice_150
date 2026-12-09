@@ -1,0 +1,15 @@
+class Solution:
+    def replaceZerosWithOnes(self, N: int) -> int:
+        s = str(N)       # Convert integer into string
+        result = ""      # Empty string to store the new number
+
+        # Visit each digit one by one
+        for i in s:
+
+            if i == '0':         # Check if current digit is zero
+                result += '1'    # Replace zero with one
+
+            else:
+                result += i     # Keep the digit unchanged
+
+        return int(result)      # Convert final string into integer
