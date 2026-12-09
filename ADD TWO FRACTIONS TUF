@@ -1,0 +1,31 @@
+class Solution:
+    def addFractions(self, frac1: str, frac2: str) -> str:
+
+        # Convert first fraction string into numerator and denominator
+        num1, den1 = map(int, frac1.split("/"))
+
+        # Convert second fraction string into numerator and denominator
+        num2, den2 = map(int, frac2.split("/"))
+
+        # Add both fractions using cross multiplication
+        numerator = (num1 * den2) + (num2 * den1)
+
+        # Multiply both denominators
+        denominator = den1 * den2
+
+        # Store numerator and denominator for GCD calculation
+        a = numerator
+        b = denominator
+
+        # Find GCD using Euclidean Algorithm
+        while b != 0:
+            a, b = b, a % b
+
+        gcd = a  # Store the GCD
+
+        # Simplify the fraction by dividing both values by GCD
+        numerator = numerator // gcd
+        denominator = denominator // gcd
+
+        # Convert the answer into string format and return
+        return str(numerator) + "/" + str(denominator)
