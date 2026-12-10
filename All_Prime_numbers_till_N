@@ -1,0 +1,40 @@
+class Solution:
+    def sieve(self, N):
+
+        # N + 1 size ki list banayenge.
+        # Initially sabhi values False hongi.
+        prime = [False] * (N + 1)
+
+        # 2 se N tak sabko prime assume karenge.
+        for i in range(2, N + 1):
+            prime[i] = True
+
+        # Sirf sqrt(N) tak check karna sufficient hai.
+        i = 2
+
+        while i * i <= N:
+
+            # Agar i prime hai, toh uske multiples remove karo.
+            if prime[i] == True:
+
+                # i ke square se marking start karenge.
+                j = i * i
+
+                # N tak ke multiples ko not prime mark karenge.
+                while j <= N:
+                    prime[j] = False
+
+                    # Next multiple par jao.
+                    j += i
+
+            # Next number check karo.
+            i += 1
+
+        # Jo numbers abhi bhi True hain, wahi prime hain.
+        result = []
+
+        for i in range(2, N + 1):
+            if prime[i] == True:
+                result.append(i)
+
+        return result
