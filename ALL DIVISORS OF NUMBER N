@@ -1,0 +1,18 @@
+import math
+class Solution:
+    def getDivisors(self, n):
+        arr = []
+
+        for i in range(1, int(math.sqrt(n)) + 1):
+            #1. n % i == 0 → Check karo ki i divisor hai ya nahi.
+            if n % i == 0:
+                #2. arr.append(i) → Chhota divisor add karo.
+                arr.append(i)
+                #3. n // i → Uska paired divisor calculate karo.
+                #4. n // i != i → Check karo ki dono same toh nahi hain
+                #5. Agar same nahi hain, tabhi paired divisor add karo.
+                if n // i != i:
+                    arr.append(n // i)
+
+        arr.sort()
+        return arr
