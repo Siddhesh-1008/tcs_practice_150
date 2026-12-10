@@ -1,0 +1,28 @@
+class Solution:
+    def nPr(self, n, r):
+
+        # Modulo value define kar rahe hain.
+        # Answer agar bahut bada ho, toh usko MOD se divide karke remainder rakhenge.
+        MOD = 10**9 + 7
+
+        # Agar seats (r), people (n) se zyada hain,
+        # toh har seat par alag person nahi baith sakta.
+        # Isliye answer 0 hoga.
+        if r > n:
+            return 0
+
+        # Answer ko 1 se initialize kar rahe hain.
+        # Multiplication start karne ke liye 1 use karte hain.
+        ans = 1
+
+        # Loop r times chalega.
+        # range(r) means i ki values 0 se r-1 tak hongi.
+        for i in range(r):
+
+            # Har iteration mein available people ki count multiply hogi.
+            # n - i se humein 5, 4, 3 jaise numbers milenge.
+            # MOD se remainder lene par answer manageable rahega.
+            ans = (ans * (n - i)) % MOD
+
+        # Final answer return karenge.
+        return ans
