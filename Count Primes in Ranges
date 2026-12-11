@@ -1,0 +1,55 @@
+class Solution:
+    def countPrimes(self, queries):
+
+        # Ek empty list banayenge jisme har query ka answer store hoga.
+        result = []
+
+        # queries ke andar multiple ranges hain.
+        # Har range se L (starting number) aur R (ending number) nikalenge.
+        for L, R in queries:
+
+            # Current range mein prime numbers count karne ke liye
+            # count ko initially 0 rakhenge.
+            count = 0
+
+            # L se R tak har number ko ek-ek karke check karenge.
+            # R + 1 isliye likha hai kyunki Python range()
+            # ka ending number include nahi karta.
+            for num in range(L, R + 1):
+
+                # Initially assume kar rahe hain ki current number prime hai.
+                is_prime = True
+
+                # Prime number 1 se greater hona chahiye.
+                # Isliye 0 aur 1 prime nahi hote.
+                if num < 2:
+                    is_prime = False
+
+                # Check karenge ki num kisi doosre number se
+                # completely divide hota hai ya nahi.
+                # 2 se lekar num - 1 tak divisors check karenge.
+                for i in range(2, num):
+
+                    # Agar remainder 0 hai, iska matlab num
+                    # completely i se divide ho raha hai.
+                    # Toh num prime number nahi hai.
+                    if num % i == 0:
+                        is_prime = False
+
+                        # Ek divisor mil gaya, toh aage check
+                        # karne ki zarurat nahi hai.
+                        # Loop ko immediately stop kar denge.
+                        break
+
+                # Agar is_prime abhi bhi True hai,
+                # toh current number prime hai.
+                if is_prime:
+
+                    # Prime number milne par count ko 1 increase karenge.
+                    count += 1
+
+            # Current range ka total prime count result list mein add karenge.
+            result.append(count)
+
+        # Sabhi queries process hone ke baad final answers return karenge.
+        return result
