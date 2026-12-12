@@ -1,0 +1,55 @@
+class Solution:
+    def primeFactors(self, queries):
+
+        # This list will store the prime factorization
+        # of every number present in the queries array.
+        res = []
+
+        # Process each number one by one from the queries array.
+        for n in queries:
+
+            # Start checking from 2 because 2 is the smallest prime number.
+            i = 2
+
+            # This list will store the prime factors
+            # of the current number n.
+            factors = []
+
+            # Check divisors only up to the square root of n.
+            # i * i <= n is equivalent to i <= sqrt(n).
+            # We don't need to check beyond sqrt(n)
+            # because factors occur in pairs.
+            while i * i <= n:
+
+                # Check whether the current number i
+                # divides n completely (remainder must be 0).
+                if n % i == 0:
+
+                    # Keep dividing n by i as long as
+                    # i divides n completely.
+                    # This handles repeated prime factors.
+                    while n % i == 0:
+
+                        # Add the current prime factor to the factors list.
+                        # Example: For n = 20, factor 2 will be added twice.
+                        factors.append(i)
+
+                        # Divide n by i to remove this factor.
+                        # Example: 20 // 2 = 10, then 10 // 2 = 5.
+                        n = n // i
+
+                # Move to the next possible divisor.
+                i += 1
+
+            # After checking divisors up to sqrt(n),
+            # if n is still greater than 1, the remaining n
+            # itself is a prime number.
+            if n > 1:
+                factors.append(n)
+
+            # Add the current number's complete prime factorization
+            # to the result list.
+            res.append(factors)
+
+        # Return the prime factorization of all numbers.
+        return res
