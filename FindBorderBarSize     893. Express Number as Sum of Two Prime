@@ -1,0 +1,51 @@
+class Solution:
+    def is_sum_of_two_primes(self, n):
+
+        # Step 1: Create a list of size n+1.
+        # Initially sabhi numbers ko False mark karenge.
+        # Index represents the number itself.
+        prime = [False] * (n + 1)
+
+        # Step 2: Initially 2 se n tak sabhi numbers ko prime maanenge.
+        for i in range(2, n + 1):
+            prime[i] = True
+
+        # Step 3: Apply Sieve of Eratosthenes.
+        # Sirf sqrt(n) tak check karna sufficient hai.
+        i = 2
+
+        while i * i <= n:
+
+            # Agar i abhi bhi prime hai,
+            # toh uske multiples ko non-prime mark karenge.
+            if prime[i] == True:
+
+                # i*i se marking start karenge.
+                j = i * i
+
+                # n tak ke sabhi multiples ko False mark karenge.
+                while j <= n:
+
+                    prime[j] = False
+
+                    # Next multiple par jayenge.
+                    j += i
+
+            # Next number check karenge.
+            i += 1
+
+        # Step 4: Check whether two prime numbers add up to n.
+        for i in range(2, n + 1):
+
+            # Second prime number calculate karenge.
+            # Dono numbers ka sum n hona chahiye.
+            second = n - i
+
+            # Check karenge ki dono numbers prime hain ya nahi.
+            if prime[i] and prime[n - i]:
+
+                # Agar dono prime hain, toh pair mil gaya.
+                return True
+
+        # Agar koi valid pair nahi mila.
+        return False
