@@ -1,0 +1,24 @@
+class Solution:
+    def binaryToDecimal(self, n):
+
+        n = str(n)
+        # Binary number ko string mein convert kar rahe hain.
+        # Isse hum har digit ko ek-ek karke access kar sakte hain.
+
+        result = 0
+        # Decimal answer store karne ke liye variable.
+        # Initially result 0 hai.
+
+        for digit in n:
+            # Binary number ke har digit ko LEFT se RIGHT read karenge.
+
+            result = result * 2
+            # Previous result ko 2 se multiply karenge.
+            # Isse next binary place ke liye space banti hai.
+
+            result = result + int(digit)
+            # Current binary digit ko integer mein convert karke
+            # result mein add karenge.
+
+        return result
+        # Saare digits process hone ke baad decimal answer return hoga.
