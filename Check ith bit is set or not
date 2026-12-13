@@ -1,0 +1,13 @@
+class Solution:
+    def checkKthBit(self, n, i):
+
+        # 1 ko i positions left shift karenge.
+        # Isse sirf ith position par 1 hoga.
+        mask = 1 << i
+
+        # AND operation check karega ki n ke ith position par 1 hai ya nahi.
+        if n & mask:
+            return True  # Ith bit set hai
+
+        else:
+            return False  # Ith bit set nahi hai
