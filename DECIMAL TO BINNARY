@@ -1,0 +1,24 @@
+class Solution:
+    def decToBinary(self, n):
+
+        ans = ""  # Empty string banayi hai binary answer store karne ke liye
+
+        # Jab tak n zero nahi hota, tab tak loop execute hoga
+        while n > 0:
+
+            rem = n % 2
+            # n ko 2 se divide karne par jo remainder milega,
+            # woh 0 ya 1 hoga.
+            # Ye remainder binary number ka ek digit hai.
+
+            ans = str(rem) + ans
+            # rem ko string mein convert kiya kyunki ans bhi string hai.
+            # New remainder ko ans ke LEFT side mein add kar rahe hain.
+            # Kyunki remainders reverse order mein milte hain.
+
+            n = n // 2
+            # // integer division karta hai.
+            # Quotient ko n mein update karte hain.
+            # Ab next iteration mein updated n use hoga.
+
+        return ans  # Final binary number return karenge
