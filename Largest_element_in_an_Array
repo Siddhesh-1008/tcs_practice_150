@@ -1,0 +1,19 @@
+class Solution:
+    def largestElement(self, arr):
+
+        # Assume the first element is the largest.
+        # Example: arr[0] = 10
+        largest = arr[0]
+
+        # Traverse the array starting from index 1.
+        for i in range(1, len(arr)):
+
+            # Check whether the current element is greater
+            # than the largest element found so far.
+            if arr[i] > largest:
+
+                # Update largest when a bigger element is found.
+                largest = arr[i]
+
+        # Return the largest element.
+        return largest
