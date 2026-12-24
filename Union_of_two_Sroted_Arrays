@@ -1,0 +1,63 @@
+class Solution:
+    def unionArray(self, nums1, nums2):
+
+        # i points to the current element of nums1
+        i = 0
+
+        # j points to the current element of nums2
+        j = 0
+
+        # This list stores unique elements of both arrays
+        union = []
+
+        # Continue until one of the arrays is completely traversed
+        while i < len(nums1) and j < len(nums2):
+
+            # Compare current elements of both arrays
+            if nums1[i] <= nums2[j]:
+
+                # Check whether union is empty OR
+                # the last element is different from nums1[i]
+                # This condition prevents duplicate elements
+                if len(union) == 0 or union[-1] != nums1[i]:
+
+                    # Add nums1[i] to the union list
+                    union.append(nums1[i])
+
+                # Move to the next element of nums1
+                i += 1
+
+            else:
+
+                # nums2[j] is smaller than nums1[i]
+                # Check whether it is a unique element
+                if len(union) == 0 or union[-1] != nums2[j]:
+
+                    # Add nums2[j] to the union list
+                    union.append(nums2[j])
+
+                # Move to the next element of nums2
+                j += 1
+
+        # If nums1 still has remaining elements
+        while i < len(nums1):
+
+            # Add only if the current element is not a duplicate
+            if len(union) == 0 or union[-1] != nums1[i]:
+                union.append(nums1[i])
+
+            # Move to the next element of nums1
+            i += 1
+
+        # If nums2 still has remaining elements
+        while j < len(nums2):
+
+            # Add only if the current element is not a duplicate
+            if len(union) == 0 or union[-1] != nums2[j]:
+                union.append(nums2[j])
+
+            # Move to the next element of nums2
+            j += 1
+
+        # Return the final sorted array containing unique elements
+        return union
