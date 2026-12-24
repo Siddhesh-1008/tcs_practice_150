@@ -1,0 +1,55 @@
+# Function to find the leaders in an array
+def leaders(arr):
+
+    # Example:
+    # arr = [16, 17, 4, 3, 5, 2]
+
+    # Step 1: Find the length of the array
+    n = len(arr)  # n = 6
+
+    # Step 2: Create an empty list to store leaders
+    ans = []
+
+    # Step 3: Initialize maximum with negative infinity
+    # This stores the maximum element seen on the right side.
+    maxi = float('-inf')
+
+    # Step 4: Traverse the array from right to left
+    # range(5, -1, -1) means 5, 4, 3, 2, 1, 0
+    for i in range(n - 1, -1, -1):
+
+        # Step 5: Check if current element is greater than maxi
+        if arr[i] > maxi:
+
+            # If yes, current element is a leader.
+            # Example: 2 > -inf, so add 2.
+            # Then 5 > 2, so add 5.
+            # Then 3 is not greater than 5, so ignore.
+            ans.append(arr[i])
+
+        # Step 6: Update maxi with the largest value
+        # seen so far from the right.
+        maxi = max(maxi, arr[i])
+
+    # Step 7: We traversed from right to left,
+    # so leaders are stored in reverse order.
+    # Example: [2, 5, 17] becomes [17, 5, 2].
+    ans.reverse()
+
+    # Step 8: Return leaders in original array order
+    return ans
+
+
+# Main program
+if __name__ == "__main__":
+
+    # Given input array
+    arr = [16, 17, 4, 3, 5, 2]
+
+    # Call the leaders function
+    result = leaders(arr)
+
+    # Print leaders separated by spaces
+    print(" ".join(map(str, result)))
+
+    # Output: 17 5 2
