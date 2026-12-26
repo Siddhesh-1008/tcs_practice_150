@@ -1,0 +1,70 @@
+class Solution:
+    def rearrangeArray(self, nums):
+
+        # Create two separate lists for positive and negative numbers
+        pos = []
+        neg = []
+
+        # STEP 1: Separate positive and negative elements
+        for num in nums:
+
+            # If the number is positive, add it to pos
+            if num > 0:
+                pos.append(num)
+
+            # Otherwise, add it to neg
+            else:
+                neg.append(num)
+
+        # STEP 2: Check if positive numbers are more than negative numbers
+        if len(pos) > len(neg):
+
+            # First arrange positive and negative numbers alternately
+            # Continue until all negative numbers are placed
+            for i in range(len(neg)):
+
+                # Place positive number at an even index
+                nums[2*i] = pos[i]
+
+                # Place negative number at the next odd index
+                nums[2*i+1] = neg[i]
+
+            # Find the next empty index after alternating pairs
+            index = len(neg) * 2
+
+            # Place remaining positive numbers at the end
+            for i in range(len(neg), len(pos)):
+
+                # Copy the remaining positive number into nums
+                nums[index] = pos[i]
+
+                # Move to the next index
+                index = index + 1
+
+        # STEP 3: If negative numbers are more or equal
+        else:
+
+            # First arrange positive and negative numbers alternately
+            # Continue until all positive numbers are placed
+            for i in range(len(pos)):
+
+                # Place positive number at an even index
+                nums[2*i] = pos[i]
+
+                # Place negative number at the next odd index
+                nums[2*i+1] = neg[i]
+
+            # Find the next empty index after alternating pairs
+            index = len(pos) * 2
+
+            # Place remaining negative numbers at the end
+            for i in range(len(pos), len(neg)):
+
+                # Copy the remaining negative number into nums
+                nums[index] = neg[i]
+
+                # Move to the next index
+                index = index + 1
+
+        # Return the rearranged array
+        return nums
