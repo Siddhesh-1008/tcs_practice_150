@@ -1,0 +1,39 @@
+class Solution:
+    def maxFrequency(self, nums: list[int], k: int) -> int:
+
+        # Sort array so we can increase smaller numbers
+        # to match the bigger number.
+        nums.sort()
+
+        left = 0
+
+        # Sum of elements inside current window
+        total = 0
+
+        # Store maximum window size
+        max_freq = 0
+
+        for right in range(len(nums)):
+
+            # Add new element to current window
+            total += nums[right]
+
+            # Check how many operations are required
+            # to make all window elements equal to nums[right].
+            #
+            # If operations exceed k, shrink the window.
+            while nums[right] * (right - left + 1) - total > k:
+
+                # Remove leftmost element from window sum
+                total -= nums[left]
+
+                # Move left pointer forward
+                left += 1
+
+            # Current valid window size
+            frequency = right - left + 1
+
+            # Update maximum frequency
+            max_freq = max(max_freq, frequency)
+
+        return max_freq
