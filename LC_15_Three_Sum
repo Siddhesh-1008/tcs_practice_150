@@ -1,0 +1,106 @@
+class Solution:
+    def threeSum(self, nums: list[int]) -> list[list[int]]:
+
+        # Example:
+        # nums = [2, -2, 0, 3, -3, 5]
+
+        # Create an empty list to store all unique triplets
+        ans = []
+
+        # STEP 1: Sort the array in ascending order
+        # Before sorting: [2, -2, 0, 3, -3, 5]
+        # After sorting:  [-3, -2, 0, 2, 3, 5]
+        #
+        # Sorting helps us use two pointers:
+        # If sum < 0, move j forward to increase the sum.
+        # If sum > 0, move k backward to decrease the sum.
+        nums.sort()
+
+        n = len(nums)
+
+        # STEP 2: Fix the first number using pointer i
+        # Example: i = 0, nums[i] = -3
+        # Now we need two more numbers whose sum is +3.
+        for i in range(n):
+
+            # Skip duplicate first numbers to avoid duplicate triplets.
+            # Example: If nums[i] and nums[i-1] are both -3,
+            # skip the current -3 because we already checked it.
+            if i > 0 and nums[i] == nums[i-1]:
+                continue
+
+            # STEP 3: Initialize two pointers
+            # j starts just after i.
+            # k starts at the last index.
+            #
+            # Example:
+            # i = 0 -> nums[i] = -3
+            # j = 1 -> nums[j] = -2
+            # k = 5 -> nums[k] = 5
+            j = i + 1
+            k = n - 1
+
+            # STEP 4: Continue searching while j and k
+            # have not crossed each other.
+            while j < k:
+
+                # Calculate the sum of the three selected numbers.
+                # Example:
+                # nums[i] = -3
+                # nums[j] = -2
+                # nums[k] = 5
+                # total = -3 + (-2) + 5 = 0
+                total = nums[i] + nums[j] + nums[k]
+
+                # CASE 1: Sum is negative
+                # We need a bigger number to make the sum zero.
+                # So move j one position forward.
+                #
+                # Example:
+                # -3 + (-2) + 2 = -3
+                # Move j forward to increase the sum.
+                if total < 0:
+                    j += 1
+
+                # CASE 2: Sum is positive
+                # We need a smaller number to make the sum zero.
+                # So move k one position backward.
+                #
+                # Example:
+                # -3 + (-2) + 5 = 0, but if sum were positive,
+                # we would decrease k to get a smaller number.
+                elif total > 0:
+                    k -= 1
+
+                # CASE 3: Sum is exactly zero
+                # We found a valid triplet!
+                #
+                # Example:
+                # -3 + (-2) + 5 = 0
+                # Store [-3, -2, 5] in the answer list.
+                else:
+                    ans.append([nums[i], nums[j], nums[k]])
+
+                    # Move both pointers after finding a triplet.
+                    # This helps us search for another combination.
+                    j += 1
+                    k -= 1
+
+                    # Skip duplicate values at j.
+                    # Example:
+                    # If the previous j value was 0 and the
+                    # current j value is also 0, skip it.
+                    # Otherwise, we may get the same triplet again.
+                    while j < k and nums[j] == nums[j-1]:
+                        j += 1
+
+                    # Skip duplicate values at k.
+                    # Example:
+                    # If the previous k value was 3 and the
+                    # current k value is also 3, skip it.
+                    # This prevents duplicate triplets.
+                    while j < k and nums[k] == nums[k+1]:
+                        k -= 1
+
+        # Return all unique triplets whose sum is zero.
+        return ans
