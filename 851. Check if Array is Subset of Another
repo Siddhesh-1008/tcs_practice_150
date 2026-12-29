@@ -1,0 +1,55 @@
+class Solution:
+    def isSubset(self, arr1, arr2):
+
+        # Step 1: Create an empty dictionary.
+        # Key   = Number
+        # Value = Frequency (number kitni baar aaya)
+        freq = {}
+
+        # Step 2: Traverse arr2 to count the frequency
+        # Example: arr2 = [5, 10, 2, -3, 7, 8, 2, 12]
+        for num in arr2:
+
+            # Check if the number already exists in dictionary
+            if num in freq:
+
+                # If it exists, increase its frequency by 1
+                # Example: 2 already exists, so its count becomes 2
+                freq[num] = freq[num] + 1
+
+            else:
+
+                # If it is a new number, initialize its frequency to 1
+                # Example: First time 5 appears, freq[5] = 1
+                freq[num] = 1
+
+        # Step 3: Traverse arr1 and check every element
+        # Every occurrence in arr1 must be available in arr2
+        for num in arr1:
+
+            # Condition 1: Number does not exist in dictionary
+            # Condition 2: Number exists, but its available frequency is 0
+            #
+            # If either condition is true, arr1 is NOT a subset.
+            if num not in freq or freq[num] == 0:
+                return False
+
+            # Number is available, so consume one occurrence.
+            # Example: If freq[2] = 2, it becomes 1 after matching.
+            freq[num] = freq[num] - 1
+
+        # Step 4: If every element of arr1 was found,
+        # return True because arr1 is a subset of arr2.
+        return True
+
+
+# Driver code
+sol = Solution()
+
+# arr1 contains 8 twice, but arr2 contains 8 only once.
+arr1 = [8, 2, 8, -3, 5]
+arr2 = [5, 10, 2, -3, 7, 8, 2, 12]
+
+print(sol.isSubset(arr1, arr2))
+
+# Output: False
