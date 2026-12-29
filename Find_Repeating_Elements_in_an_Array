@@ -1,0 +1,38 @@
+class Solution:
+    def findRepeatingElements(self, nums):
+
+        # Step 1: Create an empty dictionary
+        # Key = Number
+        # Value = Frequency (kitni baar aaya)
+        freq = {}
+
+        # Step 2: Count frequency of every number
+        for num in nums:
+
+            # If number already exists, increase its count
+            if num in freq:
+                freq[num] = freq[num] + 1
+
+            # If number does not exist, initialize count as 1
+            else:
+                freq[num] = 1
+
+        # Step 3: Create an empty list for repeating elements
+        ans = []
+
+        # Step 4: Traverse dictionary
+        for num, count in freq.items():
+
+            # If frequency is greater than 1,
+            # the number is repeating
+            if count > 1:
+                ans.append(num)
+
+        # Step 5: Return all repeating elements
+        return ans
+
+
+sol = Solution()
+print(sol.findRepeatingElements([5, 5, 7, 8, 8, 9]))
+
+# Output: [5, 8]
