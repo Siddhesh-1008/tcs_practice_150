@@ -1,0 +1,46 @@
+class Solution:
+    def find_all_non_repeating_elems(self, nums):
+
+        # Step 1: Create an empty dictionary
+        # Key   = Number
+        # Value = Frequency (kitni baar number aaya)
+        freq = {}
+
+        # Step 2: Traverse the complete array
+        for num in nums:
+
+            # Check if number already exists in dictionary
+            if num in freq:
+
+                # If exists, increase its frequency by 1
+                freq[num] = freq[num] + 1
+
+            else:
+
+                # If it does not exist, initialize frequency to 1
+                freq[num] = 1
+
+        # Step 3: Create an empty list for non-repeating elements
+        ans = []
+
+        # Step 4: Traverse dictionary (number and its frequency)
+        for num, count in freq.items():
+
+            # If frequency is exactly 1,
+            # the number is non-repeating
+            if count == 1:
+
+                # Add that number to answer list
+                ans.append(num)
+
+        # Step 5: Return all non-repeating elements
+        return ans
+
+
+# Example
+soln = Solution()
+
+# 5 appears twice, 7 once, 8 twice, 9 once
+print(soln.find_all_non_repeating_elems([5, 5, 7, 8, 8, 9]))
+
+# Output: [7, 9]
