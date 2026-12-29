@@ -1,0 +1,44 @@
+class Solution:
+    def remove_duplicates_unsorted(self, arr):
+
+        # Step 1: Create an empty set to track visited elements
+        # Set stores only unique values.
+        visited = set()
+
+        # Step 2: Create an empty list to store unique elements
+        # This list maintains the original order.
+        result = []
+
+        # Step 3: Traverse every element in the input array
+        for num in arr:
+
+            # Check whether the current number is already visited
+            if num not in visited:
+
+                # If number is not visited, add it to the set
+                # Example: First time 10 appears, add 10 to visited
+                visited.add(num)
+
+                # Add the number to result list
+                # This preserves its first occurrence and original order
+                result.append(num)
+
+            # If number is already in visited,
+            # it is a duplicate, so skip it.
+
+        # Step 4: Return the list containing unique elements
+        return result
+
+
+# Driver code
+soln = Solution()
+
+# Example input:
+# 10 appears once
+# 5 appears twice
+# 7 appears twice
+# 8 appears twice
+# 9 appears once
+print(soln.remove_duplicates_unsorted([10, 5, 5, 7, 8, 7, 8, 9]))
+
+# Output: [10, 5, 7, 8, 9]
