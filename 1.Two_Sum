@@ -1,0 +1,77 @@
+class Solution:
+    def twoSum(self, nums: list[int], target: int) -> list[int]:     
+        # # Step 1: Create an empty dictionary.
+        # # Isme number aur uska original index store karenge.
+        # seen = {}
+
+        # # Step 2: Traverse the array using index.
+        # for i in range(len(nums)):
+
+        #     # Step 3: Calculate the number required
+        #     # to make the sum equal to target.
+        #     more_needed = target - nums[i]
+
+        #     # Example:
+        #     # target = 9
+        #     # nums[i] = 2
+        #     # more_needed = 9 - 2 = 7
+
+        #     # Step 4: Check whether the required number
+        #     # already exists in our dictionary.
+        #     if more_needed in seen:
+
+        #         # If found, return its stored index
+        #         # and the current element's index.
+        #         return [seen[more_needed], i]
+
+        #     # Step 5: If required number is not found,
+        #     # store the current number and its index.
+        #     seen[nums[i]] = i
+
+        # Step 1: Create an empty list.
+        # Isme har number ke saath uska original index store karenge.
+        arr = []
+
+        # Step 2: Traverse the original array.
+        for i in range(len(nums)):
+
+            # Store number and its original index as a tuple.
+            # Example: (2, 0), means number 2 is at index 0.
+            arr.append((nums[i], i))
+
+        # Step 3: Sort the list based on numbers.
+        # Original indices remain attached to their numbers.
+        arr.sort()
+
+        # Step 4: Initialize two pointers.
+        # left points to the smallest number.
+        left = 0
+
+        # right points to the largest number.
+        right = len(arr) - 1
+
+        # Step 5: Continue until both pointers meet.
+        while left < right:
+
+            # Step 6: Calculate the sum of the two pointer values.
+            # [0] accesses the number, not its original index.
+            total = arr[left][0] + arr[right][0]
+
+            # Step 7: If sum is smaller than target,
+            # we need a bigger number, so move left forward.
+            if total < target:
+                left = left + 1
+
+            # Step 8: If sum is greater than target,
+            # we need a smaller number, so move right backward.
+            elif total > target:
+                right = right - 1
+
+            # Step 9: If sum equals target, we found the answer.
+            else:
+
+                # [1] gives the original index of each number.
+                return [arr[left][1], arr[right][1]]
+
+        # Step 10: Return -1 if no valid pair is found.
+        return [-1, -1]
