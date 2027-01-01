@@ -1,0 +1,67 @@
+class Solution:
+    def removeChars(self, str1, str2):
+
+        # Example:
+        # str1 = "abcdef"
+        # str2 = "cefz"
+
+        # Step 1: Convert str2 into a set.
+        # Set stores unique characters for faster searching.
+        remove_set = set(str2)
+
+        # Example:
+        # remove_set = {'c', 'e', 'f', 'z'}
+
+        # Step 2: Create an empty string for the final answer.
+        ans = ""
+
+        # Step 3: Traverse str1 character by character.
+        for ch in str1:
+
+            # Step 4: Check if the current character
+            # is NOT present in the remove_set.
+            if ch not in remove_set:
+
+                # If not present, keep the character.
+                ans += ch
+
+            # If present, skip it (remove it).
+
+        # Step 5: Return the modified string.
+        # Example: "abd"
+        return ans
+
+
+# ================ EXAMPLE 1 ================
+
+obj = Solution()
+
+str1 = "abcdef"
+str2 = "cefz"
+
+result = obj.removeChars(str1, str2)
+
+print(result)
+# Output: abd
+
+
+# ================ EXAMPLE 2 ================
+
+str1 = "hello"
+str2 = "aeiou"
+
+result = obj.removeChars(str1, str2)
+
+print(result)
+# Output: hll
+
+
+# ================ EXAMPLE 3 ================
+
+str1 = "xyzpw"
+str2 = "lmno"
+
+result = obj.removeChars(str1, str2)
+
+print(result)
+# Output: xyzpw
