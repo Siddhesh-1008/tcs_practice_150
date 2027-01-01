@@ -1,0 +1,40 @@
+class Solution:
+    def countVowels(self, s):
+
+        # Step 1: Initialize three counters.
+        # These will store the total number of vowels,
+        # consonants and spaces respectively.
+        vowel_count = 0
+        consonant_count = 0
+        space_count = 0
+
+        # Step 2: Store all five vowels in lowercase.
+        vowels = "aeiou"
+
+        # Step 3: Traverse every character in the string.
+        for ch in s:
+
+            # Step 4: Check whether the current character is a space.
+            # If it is a space, increase space_count by 1.
+            if ch.isspace():
+                space_count += 1
+
+            # Step 5: Check whether the character is an alphabet.
+            # This avoids counting numbers and special symbols
+            # as consonants.
+            elif ch.isalpha():
+
+                # Step 6: Convert the character to lowercase.
+                # Then check whether it exists in the vowels string.
+                # Example: 'A'.lower() becomes 'a'.
+                if ch.lower() in vowels:
+                    vowel_count += 1
+
+                # Step 7: If the alphabet is not a vowel,
+                # it must be a consonant.
+                else:
+                    consonant_count += 1
+
+        # Step 8: Return the three counts in the required order:
+        # [vowels, consonants, spaces]
+        return [vowel_count, consonant_count, space_count]
