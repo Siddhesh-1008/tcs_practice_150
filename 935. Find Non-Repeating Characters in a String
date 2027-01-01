@@ -1,0 +1,35 @@
+class Solution:
+    def nonRepeatingChars(self, s):
+
+        # Step 1: Create an empty dictionary.
+        # It will store each character and its frequency.
+        freq = {}
+
+        # Step 2: Traverse the string character by character.
+        for ch in s:
+
+            # If character already exists, increase its count by 1.
+            if ch in freq:
+                freq[ch] += 1
+
+            # If character is appearing for the first time,
+            # initialize its frequency as 1.
+            else:
+                freq[ch] = 1
+
+        # Step 3: Create an empty list to store non-repeating characters.
+        ans = []
+
+        # Step 4: Traverse the dictionary.
+        # key = character, value = frequency of that character.
+        for key, value in freq.items():
+
+            # Check if the character appears exactly once.
+            if value == 1:
+
+                # Add that character to the answer list.
+                ans.append(key)
+
+        # Step 5: Join all characters with commas.
+        # Example: ['l', 'e'] becomes "l,e".
+        return ",".join(ans)
