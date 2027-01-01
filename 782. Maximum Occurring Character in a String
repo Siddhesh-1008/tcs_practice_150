@@ -1,0 +1,57 @@
+class Solution:
+    def maxOccurringChar(self, s):
+
+        # Step 1: Create an empty dictionary.
+        # It stores each character and how many times it appears.
+        freq = {}
+
+        # Example: s = "takeuforward"
+
+        # Step 2: Traverse the string character by character.
+        for ch in s:
+
+            # If character is already present in dictionary,
+            # increase its frequency by 1.
+            if ch in freq:
+                freq[ch] += 1
+
+            # If character is appearing for the first time,
+            # initialize its frequency as 1.
+            else:
+                freq[ch] = 1
+
+        # After counting, dictionary will look like:
+        # {'t': 1, 'a': 2, 'k': 1, 'e': 1, 'u': 1,
+        #  'f': 1, 'o': 1, 'r': 2, 'w': 1, 'd': 1}
+
+        # Step 3: Initialize maximum frequency as 0.
+        max_freq = 0
+
+        # Variable to store the final answer character.
+        ans = ""
+
+        # Step 4: Traverse dictionary using key and value.
+        # key = character
+        # value = frequency of that character
+        for key, value in freq.items():
+
+            # If current character has a higher frequency
+            # than the maximum frequency found so far:
+            if value > max_freq:
+
+                # Update the maximum frequency.
+                max_freq = value
+
+                # Store the current character as answer.
+                ans = key
+
+            # If current frequency is equal to maximum frequency,
+            # we have a tie.
+            elif value == max_freq:
+
+                # Choose the alphabetically smaller character.
+                # Example: min('a', 'r') returns 'a'.
+                ans = min(ans, key)
+
+        # Step 5: Return the character with maximum frequency.
+        return ans
