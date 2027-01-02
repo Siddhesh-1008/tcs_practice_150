@@ -1,0 +1,177 @@
+class Solution:
+    def maxProduct(self, nums: list[int]) -> int:
+
+        # Example 1:
+        # nums = [4, 5, 3, 7, 1, 2]
+        #
+        # Example 2:
+        # nums = [-5, 0, -2]
+        #
+        # Example 3:
+        # nums = [1, -2, 3, 4, -4, -3]
+
+        # Step 1: Initialize prefix and suffix products.
+        # pre calculates product from LEFT to RIGHT.
+        # suff calculates product from RIGHT to LEFT.
+        pre = 1
+        suff = 1
+
+        # Store the maximum product found so far.
+        # Negative infinity handles arrays containing negative values.
+        ans = float('-inf')
+
+        # Find the total number of elements.
+        n = len(nums)
+
+        # Step 2: Traverse the array from both directions.
+        for i in range(n):
+
+            # If prefix product becomes 0,
+            # reset it to 1 to start a new product.
+            #
+            # Example: [2, 0, 3]
+            # After processing 2 and 0, pre becomes 0.
+            # Resetting to 1 allows us to calculate 3 separately.
+            if pre == 0:
+                pre = 1
+
+            # Similarly, reset suffix if it becomes 0.
+            if suff == 0:
+                suff = 1
+
+            # Step 3: Calculate prefix product.
+            # Multiply current element from the left side.
+            pre = pre * nums[i]
+
+            # Example:
+            # nums = [4, 5, 3]
+            # pre = 1 * 4 = 4
+            # pre = 4 * 5 = 20
+            # pre = 20 * 3 = 60
+
+            # Step 4: Calculate suffix product.
+            # Access elements from the right side.
+            suff = suff * nums[n - 1 - i]
+
+            # Example:
+            # nums = [4, 5, 3]
+            # suff = 1 * 3 = 3
+            # suff = 3 * 5 = 15
+            # suff = 15 * 4 = 60
+
+            # Step 5: Compare prefix, suffix and previous maximum.
+            # Keep whichever product is largest.
+            ans = max(ans, pre, suff)
+
+            # Example:
+            # If ans = 20, pre = 60 and suff = 15,
+            # ans becomes 60.
+
+        # Step 6: Return the maximum product subarray.
+        return ans
+
+
+# ================ EXAMPLE 1 ================
+
+obj = Solution()
+
+nums = [4, 5, 3, 7, 1, 2]
+
+print(obj.maxProduct(nums))
+
+# Output: 840
+# Maximum product = 4 * 5 * 3 * 7 * 1 * 2
+
+
+# ================ EXAMPLE 2 ================
+
+nums = [-5, 0, -2]
+
+print(obj.maxProduct(nums))
+
+# Output: 0
+# Zero separates the negative numbers.
+# Maximum product is the single-element subarray [0].
+
+
+# ================ EXAMPLE 3 ================
+
+nums = [1, -2, 3, 4, -4, -3]
+
+print(obj.maxProduct(nums))
+
+# Output: 144
+# Maximum product subarray = [3, 4, -4, -3]
+# Product = 3 * 4 * (-4) * (-3) = 144
+
+
+
+
+
+
+
+#BRUTE FORCE APPROACH
+class Solution:
+    def maxProduct(self, nums: list[int]) -> int:
+
+        # Example:
+        # nums = [4, 5, 3, 7, 1, 2]
+
+        # Step 1: Initialize maximum product with negative infinity.
+        # This handles arrays containing only negative numbers.
+        maxi = float('-inf')
+
+        # Step 2: First loop selects the starting index of subarray.
+        for i in range(len(nums)):
+
+            # Reset product for every new starting index.
+            prod = 1
+
+            # Step 3: Second loop selects the ending index.
+            # j starts from i because subarray must start at i or later.
+            for j in range(i, len(nums)):
+
+                # Multiply the current element with the product.
+                prod = prod * nums[j]
+
+                # Update maximum product if current product is greater.
+                maxi = max(maxi, prod)
+
+                # Example:
+                # nums = [2, 3, -2]
+                #
+                # i = 0, j = 0 -> prod = 2
+                # i = 0, j = 1 -> prod = 2 * 3 = 6
+                # i = 0, j = 2 -> prod = 2 * 3 * -2 = -12
+
+        # Step 4: Return the maximum product.
+        return maxi
+
+
+# ================ EXAMPLE 1 ================
+
+obj = Solution()
+
+nums = [4, 5, 3, 7, 1, 2]
+
+print(obj.maxProduct(nums))
+
+# Output: 840
+
+
+# ================ EXAMPLE 2 ================
+
+nums = [-5, 0, -2]
+
+print(obj.maxProduct(nums))
+
+# Output: 0
+
+
+# ================ EXAMPLE 3 ================
+
+nums = [1, -2, 3, 4, -4, -3]
+
+print(obj.maxProduct(nums))
+
+# Output: 144
